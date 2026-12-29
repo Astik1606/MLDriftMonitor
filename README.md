@@ -19,7 +19,9 @@ A model can receive valid API requests while its input distribution gradually ch
 - Per-feature and overall statuses.
 - JSON and self-contained HTML output through a CLI.
 - Reproducible YAML configuration with CLI overrides.
-- Automated tests for drift, missing values, edge cases, and report rendering.
+- FastAPI health check and on-demand JSON drift reports.
+- Dockerfile with a container health check.
+- Automated tests for calculations, configuration, rendering, and API endpoints.
 
 ## Quickstart
 
@@ -28,7 +30,7 @@ Requires Python 3.11+.
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-pip install -e ".[dev]"
+pip install -e ".[dev,api]"
 pytest
 ruff check .
 ```
@@ -101,6 +103,44 @@ report = compare_datasets(
 )
 ```
 
+## FastAPI service
+
+Install the API dependencies and start the service:
+
+```bash
+pip install -e ".[api]"
+uvicorn ml_drift_monitor.api:app --reload
+```
+
+Endpoints:
+
+- `GET /health` — service status and package version;
+- `POST /drift/report` — drift report for JSON records;
+- `GET /docs` — interactive OpenAPI documentation.
+
+Example request:
+
+```bash
+curl -X POST http://127.0.0.1:8000/drift/report \
+  -H "Content-Type: application/json" \
+  -d '{
+    "reference": [{"amount": 100.0}, {"amount": 110.0}],
+    "current": [{"amount": 130.0}, {"amount": 150.0}],
+    "numeric_features": ["amount"]
+  }'
+```
+
+Each sample is limited to 50,000 records per request. This endpoint is an integration example, not an authentication-ready public gateway.
+
+## Docker
+
+```bash
+docker build -t ml-drift-monitor .
+docker run --rm -p 8000:8000 ml-drift-monitor
+```
+
+Then open `http://127.0.0.1:8000/docs` or call `GET /health`.
+
 ## Interpreting PSI
 
 Default thresholds are common heuristics, not universal statistical rules:
@@ -119,15 +159,16 @@ Thresholds should be calibrated using feature semantics, sample sizes, historica
 - [x] Unit tests.
 - [x] Self-contained HTML summary report.
 - [ ] Distribution plots in the HTML report.
-- [ ] FastAPI endpoint for ML-service integration.
+- [x] FastAPI endpoint for ML-service integration.
 - [x] YAML configuration and custom alert thresholds.
 - [ ] Prometheus metrics.
-- [ ] Docker image and scheduled monitoring example.
+- [x] Dockerfile with a health check.
+- [ ] Scheduled monitoring example.
 - [ ] Model-performance monitoring when delayed labels arrive.
 
 ## Tech stack
 
-Python, pandas, NumPy, PyYAML, pytest, Ruff.
+Python, pandas, NumPy, PyYAML, FastAPI, Pydantic, Uvicorn, Docker, pytest, Ruff.
 
 ## License
 
