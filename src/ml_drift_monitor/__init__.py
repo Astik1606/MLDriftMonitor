@@ -1,5 +1,6 @@
 """Lightweight input-data drift monitoring for tabular ML."""
 
+from ml_drift_monitor.config import MonitorConfig
 from ml_drift_monitor.drift import (
     categorical_psi,
     compare_datasets,
@@ -7,5 +8,5 @@ from ml_drift_monitor.drift import (
     numeric_psi,
 )
 
-__all__ = ["categorical_psi", "compare_datasets", "drift_status", "numeric_psi"]
-__version__ = "0.1.0"
+__all__ = ["MonitorConfig", "categorical_psi", "compare_datasets", "drift_status", "numeric_psi"]
+__version__ = "0.2.0"

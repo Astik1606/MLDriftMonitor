@@ -1,0 +1,16 @@
+reference: examples/reference.csv
+current: examples/current.csv
+
+numeric_features:
+  - amount
+categorical_features:
+  - segment
+
+bins: 10
+thresholds:
+  warning: 0.10
+  alert: 0.25
+
+outputs:
+  json: drift_report.json
+  html: drift_report.html

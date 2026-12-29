@@ -109,6 +109,8 @@ def compare_datasets(
     numeric_features: Sequence[str],
     categorical_features: Sequence[str],
     bins: int = 10,
+    warning: float = 0.1,
+    alert: float = 0.25,
 ) -> dict:
     """Build a JSON-serializable drift report for selected features."""
     if reference.empty or current.empty:
@@ -137,7 +139,7 @@ def compare_datasets(
         report[name] = {
             "type": feature_type,
             "psi": round(psi, 6),
-            "status": drift_status(psi),
+            "status": drift_status(psi, warning=warning, alert=alert),
             "reference_missing_share": round(float(reference[name].isna().mean()), 6),
             "current_missing_share": round(float(current[name].isna().mean()), 6),
         }

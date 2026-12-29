@@ -15,9 +15,10 @@ A model can receive valid API requests while its input distribution gradually ch
 - Numeric PSI based on reference-sample quantile bins.
 - Categorical PSI over the union of observed categories.
 - Missing-value drift as a separate bin/category.
-- Configurable numeric bin count.
+- Configurable numeric bin count and PSI thresholds.
 - Per-feature and overall statuses.
 - JSON and self-contained HTML output through a CLI.
+- Reproducible YAML configuration with CLI overrides.
 - Automated tests for drift, missing values, edge cases, and report rendering.
 
 ## Quickstart
@@ -49,6 +50,14 @@ ml-drift-monitor \
   --output drift_report.json \
   --html-output drift_report.html
 ```
+
+Or use the included YAML configuration. Relative paths are resolved from the config file location:
+
+```bash
+ml-drift-monitor --config monitoring.example.yaml
+```
+
+Any CLI argument supplied alongside `--config` overrides the corresponding YAML value.
 
 Example report structure:
 
@@ -111,13 +120,14 @@ Thresholds should be calibrated using feature semantics, sample sizes, historica
 - [x] Self-contained HTML summary report.
 - [ ] Distribution plots in the HTML report.
 - [ ] FastAPI endpoint for ML-service integration.
-- [ ] Prometheus metrics and alert thresholds from YAML.
+- [x] YAML configuration and custom alert thresholds.
+- [ ] Prometheus metrics.
 - [ ] Docker image and scheduled monitoring example.
 - [ ] Model-performance monitoring when delayed labels arrive.
 
 ## Tech stack
 
-Python, pandas, NumPy, pytest, Ruff.
+Python, pandas, NumPy, PyYAML, pytest, Ruff.
 
 ## License
 
