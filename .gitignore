@@ -11,3 +11,4 @@ htmlcov/
 examples/reference.csv
 examples/current.csv
 drift_report.json
+drift_report.html

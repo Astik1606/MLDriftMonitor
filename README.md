@@ -17,8 +17,8 @@ A model can receive valid API requests while its input distribution gradually ch
 - Missing-value drift as a separate bin/category.
 - Configurable numeric bin count.
 - Per-feature and overall statuses.
-- JSON output through a CLI.
-- Automated tests for drift, missing values, and edge cases.
+- JSON and self-contained HTML output through a CLI.
+- Automated tests for drift, missing values, edge cases, and report rendering.
 
 ## Quickstart
 
@@ -46,7 +46,8 @@ ml-drift-monitor \
   --current examples/current.csv \
   --numeric amount \
   --categorical segment \
-  --output drift_report.json
+  --output drift_report.json \
+  --html-output drift_report.html
 ```
 
 Example report structure:
@@ -107,7 +108,8 @@ Thresholds should be calibrated using feature semantics, sample sizes, historica
 - [x] Missing-value monitoring.
 - [x] JSON CLI report.
 - [x] Unit tests.
-- [ ] HTML report with distribution plots.
+- [x] Self-contained HTML summary report.
+- [ ] Distribution plots in the HTML report.
 - [ ] FastAPI endpoint for ML-service integration.
 - [ ] Prometheus metrics and alert thresholds from YAML.
 - [ ] Docker image and scheduled monitoring example.
